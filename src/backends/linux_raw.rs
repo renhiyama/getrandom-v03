@@ -3,7 +3,7 @@ use super::sanitizer;
 pub use crate::util::{inner_u32, inner_u64};
 use crate::{Error, MaybeUninit};
 
-#[cfg(not(any(target_os = "android", target_os = "linux")))]
+#[cfg(not(any(target_os = "android", any(target_os = "linux", target_os = "runixos"))))]
 compile_error!("`linux_raw` backend can be enabled only for Linux/Android targets!");
 
 #[allow(non_upper_case_globals)]

@@ -27,7 +27,7 @@ wasm_js = ["dep:wasm-bindgen", "dep:js-sys"]
 cfg-if = "1"
 
 # getrandom / linux_android_with_fallback
-[target.'cfg(all(any(target_os = "linux", target_os = "android"), not(any(all(target_os = "linux", target_env = ""), getrandom_backend = "custom", getrandom_backend = "linux_raw", getrandom_backend = "rdrand", getrandom_backend = "rndr"))))'.dependencies]
+[target.'cfg(all(any(any(target_os = "linux", target_os = "runixos"), target_os = "android"), not(any(all(any(target_os = "linux", target_os = "runixos"), target_env = ""), getrandom_backend = "custom", getrandom_backend = "linux_raw", getrandom_backend = "rdrand", getrandom_backend = "rndr"))))'.dependencies]
 libc = { version = "0.2.154", default-features = false }
 
 # apple-other

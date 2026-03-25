@@ -47,7 +47,7 @@ cfg_if! {
     } else if #[cfg(getrandom_backend = "unsupported")] {
         mod unsupported;
         pub use unsupported::*;
-    } else if #[cfg(all(target_os = "linux", target_env = ""))] {
+    } else if #[cfg(all(any(target_os = "linux", target_os = "runixos"), target_env = ""))] {
         mod linux_raw;
         mod sanitizer;
         pub use linux_raw::*;
@@ -91,7 +91,7 @@ cfg_if! {
         // that precede the version (3.17) in which `getrandom(2)` was added:
         // https://doc.rust-lang.org/stable/rustc/platform-support.html
         all(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             any(
                 target_arch = "aarch64",
                 target_arch = "arm",
@@ -121,7 +121,7 @@ cfg_if! {
         pub use linux_android_with_fallback::*;
     } else if #[cfg(any(
         target_os = "android",
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "dragonfly",
         target_os = "freebsd",
         target_os = "hurd",
@@ -132,7 +132,7 @@ cfg_if! {
         all(target_os = "horizon", target_arch = "arm"),
     ))] {
         mod getrandom;
-        #[cfg(any(target_os = "android", target_os = "linux"))]
+        #[cfg(any(target_os = "android", any(target_os = "linux", target_os = "runixos")))]
         mod sanitizer;
         pub use getrandom::*;
     } else if #[cfg(target_os = "solaris")] {

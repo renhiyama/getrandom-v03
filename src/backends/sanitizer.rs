@@ -46,7 +46,7 @@ pub unsafe fn unpoison(buf: &mut [MaybeUninit<u8>]) {
 ///   ((SI_LINUX && __GLIBC_PREREQ(2, 25)) || SI_FREEBSD || SI_SOLARIS)
 /// ```
 /// So, effectively, we have to assume that it is never intercepted on Linux.
-#[cfg(any(target_os = "android", target_os = "linux"))]
+#[cfg(any(target_os = "android", any(target_os = "linux", target_os = "runixos")))]
 pub unsafe fn unpoison_linux_getrandom_result(buf: &mut [MaybeUninit<u8>], ret: isize) {
     if let Ok(bytes_written) = usize::try_from(ret) {
         if let Some(written) = buf.get_mut(..bytes_written) {

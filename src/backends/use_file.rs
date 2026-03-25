@@ -6,7 +6,7 @@ use core::{
     sync::atomic::{AtomicI32, Ordering},
 };
 
-#[cfg(not(any(target_os = "android", target_os = "linux")))]
+#[cfg(not(any(target_os = "android", any(target_os = "linux", target_os = "runixos"))))]
 pub use crate::util::{inner_u32, inner_u64};
 
 #[path = "../util_libc.rs"]
@@ -108,21 +108,21 @@ fn open_or_wait() -> Result<libc::c_int, Error> {
     // On non-Linux targets `wait` is just 1 ms sleep,
     // so we don't need any explicit wake up in addition
     // to updating value of `FD`.
-    #[cfg(any(target_os = "android", target_os = "linux"))]
+    #[cfg(any(target_os = "android", any(target_os = "linux", target_os = "runixos")))]
     sync::wake();
 
     res
 }
 
 fn open_fd() -> Result<libc::c_int, Error> {
-    #[cfg(any(target_os = "android", target_os = "linux"))]
+    #[cfg(any(target_os = "android", any(target_os = "linux", target_os = "runixos")))]
     sync::wait_until_rng_ready()?;
     let fd = open_readonly(FILE_PATH)?;
     debug_assert!(fd >= 0);
     Ok(fd)
 }
 
-#[cfg(not(any(target_os = "android", target_os = "linux")))]
+#[cfg(not(any(target_os = "android", any(target_os = "linux", target_os = "runixos"))))]
 mod sync {
     /// Sleep 1 ms before checking `FD` again.
     ///
@@ -145,7 +145,7 @@ mod sync {
     }
 }
 
-#[cfg(any(target_os = "android", target_os = "linux"))]
+#[cfg(any(target_os = "android", any(target_os = "linux", target_os = "runixos")))]
 mod sync {
     use super::{open_readonly, util_libc::last_os_error, Error, FD, FD_ONGOING_INIT};
 

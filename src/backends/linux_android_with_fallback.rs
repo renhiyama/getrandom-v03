@@ -49,7 +49,7 @@ fn init() -> NonNull<c_void> {
                     // The fallback on EPERM is intentionally not done on Android since this workaround
                     // seems to be needed only for specific Linux-based products that aren't based
                     // on Android. See https://github.com/rust-random/getrandom/issues/229.
-                    #[cfg(target_os = "linux")]
+                    #[cfg(any(target_os = "linux", target_os = "runixos"))]
                     Some(libc::EPERM) => NOT_AVAILABLE, // Blocked by seccomp
                     _ => fptr,
                 }
